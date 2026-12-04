@@ -15,7 +15,6 @@ paths:
 - **Credentials:** `Get-Credential`, `Read-Host -AsSecureString` or environment
   variables. Never a literal.
 - **No payloads.** Red-team / detection-test payloads belong in kaywoz/redstuff, not here.
-  `archive/payloads/` only holds old ones until they move; never add to it.
 - **Input/output:** treat input exports and result CSVs as sensitive. Never copy a free-text
   input cell to the output unchanged; extract only what's needed. Default output goes
   next to the input, never into the repo.
