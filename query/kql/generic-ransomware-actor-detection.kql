@@ -1,6 +1,10 @@
-// Generic Ransomware Pre-Encryption Hunt
-// Sign-in -> Lateral Movement -> Admin Share Transfer -> Archive Staging -> Impact Preparation
-// Correlates successful sign-ins with common ransomware precursor activity.
+// Ransomware pre-encryption hunt: users with a successful sign-in followed by lateral
+// movement (service install, PsExec/WMI/WinRM), where the same device also shows an
+// ADMIN$/IPC$ file drop, archive staging, or shadow-copy/recovery tampering.
+// Tables: SigninLogs, SecurityEvent, DeviceProcessEvents, DeviceFileEvents
+// Runs in: both (Sentinel with the Defender XDR connector, or the unified portal)
+// Change: Lookback (how far back to search, default 30d)
+// change this
 let Lookback = 30d;
 // ========================================
 // Stage 1 - Successful User Access

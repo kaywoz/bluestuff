@@ -1,5 +1,10 @@
-// query for npm usage in org and check for package ioc mapping from https://www.stepsecurity.io/blog/ctrl-tinycolor-and-40-npm-packages-compromised#technical-analysis
+// Devices with an npm package from the Shai-Hulud compromise list in a node_modules path.
+// List: https://www.stepsecurity.io/blog/ctrl-tinycolor-and-40-npm-packages-compromised#technical-analysis
+// Tables: DeviceProcessEvents, DeviceFileEvents
+// Runs in: Defender XDR advanced hunting
+// Change: packages (IoC package list)
 
+// change this
 let packages = dynamic(["@ahmedhfarag/ngx-perfect-scrollbar",
 "@ahmedhfarag/ngx-virtual-scroller",
 "@art-ws/common",

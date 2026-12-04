@@ -1,3 +1,8 @@
+// ASR configuration state (block/audit) per device count, by OS, for the "untrusted and
+// unsigned processes from USB" and "advanced protection against ransomware" rules.
+// Tables: DeviceTvmSecureConfigurationAssessment, DeviceTvmSecureConfigurationAssessmentKB
+// Runs in: Defender XDR advanced hunting
+// Change: ConfigurationName filter (ASR rules to report on)
 //sample kql
 DeviceTvmSecureConfigurationAssessment 
 |where ConfigurationSubcategory contains "Attack Surface Reduction" 
@@ -9,5 +14,6 @@ DeviceTvmSecureConfigurationAssessment
 on ConfigurationId
 | summarize Number_of_clients=dcount(DeviceName)by tostring(Context),ConfigurationName,OSPlatform
 |where OSPlatform  in ("macOS","Windows10","Windows10WVD")
+// change this
 |where ConfigurationName contains "Block untrusted and unsigned processes that run from USB" or ConfigurationName contains "Use advanced protection against ransomware"
 | where Context contains "Block" or Context contains "Audit"

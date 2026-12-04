@@ -1,3 +1,9 @@
+// Monthly SOC KPIs for the previous month: high/medium incidents, high/medium alerts by
+// region, incidents an analyst worked on, and mean time to detect/mitigate true positives.
+// Tables: SecurityIncident, SecurityAlert
+// Runs in: Sentinel
+// Change: placeholder_member_list (analyst UPNs); analyst domain (@contoso.com);
+//   keyword-token; create-incident-sn (ticket playbook author)
 let lastmonth = getmonth(datetime(now)) - 1;
 let year = getyear(datetime(now)); 
 let monthEnd = endofmonth(datetime(now), - 1);
@@ -18,6 +24,7 @@ case(a==1,"January",
 )
 };
 //lists
+// change this
 let placeholder_member_list = datatable(userPrincipalName: string, state: string)
     [
     "firstname.lastname@contoso.com", "member"
@@ -196,7 +203,8 @@ let placeholder_attention = SecurityIncident
 | where Title !has "[SAMPLE ALERT]"
 | extend comments_message = parse_json(Comments)
 | mv-expand comments_message
-| where comments_message.author.email has "@company.com" or Owner.userPrincipalName has "@company.com" or ModifiedBy has "keyword-token " or comments_message.author contains "create-incident-sn" // looking for evidence that a placeholder analyst has touched the incident.
+// change this
+| where comments_message.author.email has "@contoso.com" or Owner.userPrincipalName has "@contoso.com" or ModifiedBy has "keyword-token " or comments_message.author contains "create-incident-sn" // looking for evidence that a placeholder analyst has touched the incident.
     | extend KPI = "Total # incidents requiring placeholder analyst attention"
     | extend report = "y"
     | extend sort_order ="3"
@@ -213,7 +221,8 @@ let placeholder_attention_high = SecurityIncident
 | where Title !has "[SAMPLE ALERT]"
 | extend comments_message = parse_json(Comments)
 | mv-expand comments_message
-| where comments_message.author.email has "@company.com" or Owner.userPrincipalName has "@company.com" or ModifiedBy has "keyword-token " or comments_message.author contains "create-incident-sn" // looking for evidence that a placeholder analyst has touched the incident.
+// change this
+| where comments_message.author.email has "@contoso.com" or Owner.userPrincipalName has "@contoso.com" or ModifiedBy has "keyword-token " or comments_message.author contains "create-incident-sn" // looking for evidence that a placeholder analyst has touched the incident.
     | extend KPI = "Total # High incidents requiring placeholder analyst attention"
     | extend report = "y"
     | extend sort_order ="4"
@@ -227,6 +236,7 @@ let mitigateTP = SecurityIncident
     | extend StartOfIncident = CreatedTime
     | extend TimeOfLogEvent = TimeGenerated
     | mv-expand comments_message
+// change this
     | where comments_message contains "A Service Now ticket with ID" or comments_message.author contains "create-incident-sn" //check if playbook ran
     | where Classification contains "truepositive" //and if its tp
     | extend TimeOfLogEvent = todatetime(comments_message.createdTimeUtc)
@@ -253,6 +263,7 @@ let detectTP = SecurityIncident
     | extend comments_message = parse_json(Comments)
     | mv-expand comments_message
     | extend assigned = strcmp(PrevClassification, Classification)
+// change this
     | where Owner.userPrincipalName contains "keyword-token"
     | where Classification has "TruePositive"
     | extend mitigate_start = todatetime(comments_message.createdTimeUtc)

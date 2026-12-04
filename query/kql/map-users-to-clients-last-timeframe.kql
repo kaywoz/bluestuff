@@ -1,16 +1,23 @@
-//map users to all devices logged in last timeframe
-let targetUsers = dynamic(["username"]); //change useraccount here, use multiple as an array
+// Windows client devices (not servers) with an interactive logon by the listed accounts.
+// No time filter of its own: covers the tables' full retention.
+// Tables: IdentityInfo, DeviceInfo, DeviceLogonEvents
+// Runs in: Defender XDR advanced hunting
+// Change: targetUsers (account names); OS filter; LogonType filter
+// change this: useraccount here, use multiple as an array
+let targetUsers = dynamic(["username"]);
 let mapTargetUserstoUPN = IdentityInfo
 | where (AccountName has_any (targetUsers))
 | distinct AccountName, AccountUpn
 ;
 let devicesNotServer = DeviceInfo
-| where OSPlatform !contains "server"and OSPlatform contains "Windows" // change filter here for non-windows etc.
+// change this: filter here for non-windows etc.
+| where OSPlatform !contains "server"and OSPlatform contains "Windows"
 ;
 let mapUserstoDevices = DeviceLogonEvents
 | where (AccountName has_any (targetUsers))
 | summarize count() by DeviceName,AccountName, LogonType
-| where LogonType contains "interactive" // change filter here for remote connection via network etc.
+// change this: filter here for remote connection via network etc.
+| where LogonType contains "interactive"
 | project-away count_
 ;
 let mainSearch = mapUserstoDevices

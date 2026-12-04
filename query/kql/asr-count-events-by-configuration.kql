@@ -1,5 +1,10 @@
+// Count of ASR events for the untrusted-USB-process and ransomware rules, by ActionType.
+// Tables: DeviceEvents
+// Runs in: both (Defender XDR keeps 30 days; the 180d window needs Sentinel)
+// Change: lookback (default 180d)
 //sample kql
 DeviceEvents 
+// change this
 | where TimeGenerated > ago(180d)
 | where ActionType startswith 'Asr' and ActionType contains "AsrUntrustedUsbProcess" or ActionType contains "AsrRansomware"
 | summarize count() by ActionType
