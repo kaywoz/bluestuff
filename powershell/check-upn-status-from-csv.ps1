@@ -70,6 +70,29 @@
 .EXAMPLE
     .\check-upn-status-from-csv.ps1 -Path .\users.txt -Source AD -Server dc01.corp.local -FallbackToMail -PassThru |
         Where-Object Status -ne 'Enabled'
+
+.EXAMPLE
+    # SOCRadar dark-web alarm export: addresses are pulled out of the alarm text
+    .\check-upn-status-from-csv.ps1 -Path .\socradar_alarms.csv -Domain contoso.com -FallbackToMail -IncludeSignInActivity -PassThru |
+        Where-Object { $_.Status -match 'Enabled$|^Mixed$' } |
+        Select-Object InputUpn, Status, Occurrences, AD_SamAccountName, Entra_UPN, Entra_LastSignIn |
+        Export-Csv .\socradar_action-needed.csv -NoTypeInformation -Encoding UTF8
+
+    Builds a list of accounts that are still live and need a password reset / session
+    revocation. The list contains no passwords and can go into the ticket for the identity team.
+
+.NOTES
+    Use case: SOCRadar leaked-credential triage without the SOCRadar AD integration
+    (a SaaS connector into AD would become a Tier 0 asset).
+      1. Export the alarms from SOCRadar to CSV. It contains plaintext passwords: treat as sensitive.
+      2. Run this script with read-only access (no Tier 0 credentials needed).
+      3. Status Enabled / *Only-Enabled / Mixed -> hand over for reset + revoke sessions.
+         Disabled / NotFound -> close the alarm or mark as former employee in SOCRadar.
+      4. Delete the raw export when the case is closed.
+    Full walkthrough: check-upn-status-from-csv.usecase-socradar.md (same folder).
+
+.LINK
+    https://github.com/kaywoz/bluestuff/blob/main/powershell/check-upn-status-from-csv.usecase-socradar.md
 #>
 [CmdletBinding()]
 param(
