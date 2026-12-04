@@ -2,7 +2,7 @@
 //rev2
 let UPNtoAccountName=
 IdentityInfo
-| where AccountUpn in~ ("user@domain.com", "user2@domain.com") // change this multi-placeholder.
+| where AccountUpn in~ ("user@contoso.com", "user2@contoso.com") // change this multi-placeholder.
 //| extend SearchForAccount = AccountName
 | distinct AccountName
 | extend AccountName = tolower(AccountName)

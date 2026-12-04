@@ -20,7 +20,7 @@ case(a==1,"January",
 //lists
 let placeholder_member_list = datatable(userPrincipalName: string, state: string)
     [
-    "firstname.lastname@company.com", "member"
+    "firstname.lastname@contoso.com", "member"
 ];
 //let country_list = datatable(name: string, alpha2: string, group: string) // removed temporarily due to buggy behaviour when joining table to aggregated data. Case used instead to build Countries-column.
 //    [

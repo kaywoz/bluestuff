@@ -1,0 +1,8 @@
+# Copy to ~/.config/rclone/rclone.conf (chmod 600) and fill in. Never commit the filled-in file.
+# pass: the output of `rclone obscure '<password>'`, not the plain password.
+[source]
+type = sftp
+host = sftp.example.com
+user = <user>
+pass = <rclone obscure output>
+shell_type = unix
