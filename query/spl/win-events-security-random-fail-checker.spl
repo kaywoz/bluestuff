@@ -1,3 +1,9 @@
+```Failed logons (4625), lockouts (4740), Kerberos pre-auth bad password (4771/0x18) and NTLM failures (4776),```
+```grouped by source asset and user, known scanners excluded, highest count first.```
+```Data: index=win_events, any sourcetype```
+```Runs in: Splunk (field names from the Splunk Add-on for Microsoft Windows; needs the macro below)```
+```Change: index (Windows event index); known_scanners_using_accounts (local macro listing scanner hosts, must exist)```
+```change this```
 index=win_events (EventCode=4625) OR (EventCode=4740) OR (EventCode=4771 AND Failure_Code=0x18) OR (EventCode=4776 AND EventCode=windows_incorrect_password_logon_failure)  
 | rex mode=sed field=Client_Address "s/::ffff://"
 | eval d_offender_ip = coalesce(Client_Address,Source_Network_Address)
@@ -5,6 +11,7 @@ index=win_events (EventCode=4625) OR (EventCode=4740) OR (EventCode=4771 AND Fai
 | eval a_user=mvindex(Account_Name,-1) 
   | eval a_user2=if(EventCode="4740",mvindex(Account_Name,1), mvindex(Account_Name,0) )
     | eval a_user=if(EventCode=4740,a_user, mvindex(Account_Name,1))
+```change this```
 | search d_offender_asset!=`known_scanners_using_accounts`
 
 | stats
