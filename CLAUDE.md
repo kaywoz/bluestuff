@@ -100,29 +100,63 @@ in the reply that an entry was added.
 
 ## 8. Writing style
 
-Copy of kaywoz/home0ps `CLAUDE.md` §9 (kaywoz, 2026-11-23 / 2026-11-27) until a
-shared copy exists.
+Shared with kaywoz's other repos. The block below is synced from
+[`kaywoz/.github`](https://github.com/kaywoz/.github/blob/main/claude/writing-style.md):
+edit it there, not here. Host labels in this repo: `workstation`, `cloud session`.
 
+<!-- shared:writing-style begin (synced from kaywoz/.github, edit it there) -->
 ### Chat replies
 
-- Act as a senior software architect: efficiency and clarity first. No
-  conversational language.
-- Order: status (1-2 lines, with links), then **Decide** (questions for kaywoz),
-  then **Do** (numbered steps for kaywoz), then notes. Leave out an empty part.
-- Every PR, issue or commit is a full clickable link, never a bare `#N`.
-- Each step: where it runs on the line above the block, then the command, then
-  **Expect:**. Secrets read with `read -s` / `Read-Host -AsSecureString`.
-- Negative findings get one line. Bold marks section labels only.
+kaywoz, 2026-11-23. Applies to every reply, all projects:
+
+- Act as a senior software architect: efficiency and clarity first.
+- Complete, optimised code or solution first; commands carry a host label
+  (the repo's own conventions).
+- Then **Expect:** the expected output and what decides the next step.
+- Explanations minimal: edge cases, time complexity (Big O), required
+  dependencies only.
+- No conversational language. Direct and professional.
+- Every PR, issue or commit mentioned in a reply is a full clickable
+  link (`https://github.com/kaywoz/<repo>/pull/N`), not a bare `#N`, so
+  kaywoz can open it on mobile.
+
+Added kaywoz, 2026-11-27:
+
+- Order: status (1-2 lines, with links), then **Decide** (questions for
+  kaywoz), then **Do** (numbered steps for kaywoz), then notes (limits,
+  edge cases). Leave out a part with nothing in it.
+- Link the PR; don't restate its body. Chat says what changes for kaywoz,
+  not what the diff says.
+- Each step: host label on the line above the block, never a `#` line
+  inside it; then the command or exact click path; then **Expect:**.
+- A step that changes a host or service is a copy-paste one-liner, never
+  "put X in file Y": secrets read with `read -s`, hostnames and paths
+  found at run time. A click path only where no CLI or API exists.
+- Cron changes are always a CLI one-liner (kaywoz, 2026-12-04), also where
+  a platform manages cron: edit its persistent store and the live crontab,
+  idempotent, then print the active lines.
+- Negative findings ("nothing else needed changing") get one line, not a
+  list.
+- Bold marks section labels only, not the start of every bullet.
 
 ### GitHub text (PRs, issues, commits, comments)
 
-- First line: what changed and why, one sentence. Anything kaywoz must do goes
-  first, under **Action required**.
-- Each fact once. Don't restate the diff: name the file and the behaviour change.
+kaywoz, 2026-11-27. The reader is kaywoz on mobile, or months later.
+
+- First line: what changed and why, one sentence.
+- Each fact once. The why goes in the PR summary only; a commit body is
+  at most 5 lines and doesn't repeat the PR.
+- Don't restate the diff: name the file and the behaviour change, not
+  every flag or value.
+- Sources: name them (path, link, `kaywoz, DATE`); quote only a disputed
+  line.
 - Tests: one line each, `<what> → <result>`; say what wasn't tested.
-- Empty sections removed; short ones collapse into one closing line
-  (`Secrets: none · Assumptions: none`).
-- Budget: PR body at most 25 lines, issue at most 15, commit body at most 5.
+- Anything kaywoz must do goes first, under **Action required**.
+- A section with nothing in it is removed; short ones collapse into one
+  closing line (`Secrets: none · Assumptions: none`).
+- Budget: PR body at most 25 lines, issue at most 15, bullet at most 2
+  lines. Over budget: cut content, not words.
+<!-- shared:writing-style end -->
 
 ## 9. Work units (sessions)
 

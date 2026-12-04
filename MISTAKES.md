@@ -59,7 +59,7 @@ Keep entries short and specific. Never quote the sensitive value itself (CLAUDE.
 - **Trigger:** misunderstood request
 - **What happened:** replies in the first session used a conversational, tutorial style instead of kaywoz's reply format.
 - **Root cause:** the rules in kaywoz/home0ps `CLAUDE.md` §9 ("applies to all projects") weren't in this repo, so they weren't loaded.
-- **Fix applied:** style rules copied into `CLAUDE.md` §8.
+- **Fix applied:** style rules in `CLAUDE.md` §8, synced from kaywoz/.github `claude/writing-style.md`.
 - **Rule going forward:** follow `CLAUDE.md` §8 for every reply and every piece of GitHub text.
 
 ### 2026-12-04 — screenshots (partial redaction)
