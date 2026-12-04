@@ -8,6 +8,8 @@
     - Reads UPNs from a CSV file. The UPN column is auto-detected (UserPrincipalName,
       UPN, AccountUpn, InitiatingProcessAccountUpn, Mail, Email, ...) or can be set
       with -UpnColumn. Header-less files / plain lists (one UPN per line) also work.
+    - If a cell is free text (e.g. a SOCRadar / dark-web alert body) every e-mail
+      address in it is extracted, so the whole text never ends up in the output.
     - Values are trimmed, lowercased for de-duplication, and anything that does not
       look like user@domain is reported as InvalidFormat instead of being queried.
     - AD lookup uses the ActiveDirectory module (RSAT) with Get-ADUser.
@@ -52,6 +54,10 @@
     (AD: mail / proxyAddresses, Entra: mail / proxyAddresses). Useful when the
     export actually contains e-mail addresses that differ from the UPN.
 
+.PARAMETER Domain
+    Only keep UPNs in these domains (subdomains included), e.g. -Domain contoso.com.
+    Handy when extracting from free text that may also mention other addresses.
+
 .PARAMETER PassThru
     Also return the result objects to the pipeline.
 
@@ -90,6 +96,8 @@ param(
 
     [switch]$FallbackToMail,
 
+    [string[]]$Domain,
+
     [switch]$PassThru
 )
 
@@ -97,6 +105,9 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 $UpnRegex = '^[^@\s]+@[^@\s]+\.[^@\s]+$'
+# Used to pull addresses out of free text (alert bodies, log lines, ...). Apostrophes are
+# only allowed inside the local part so quoted lists like ['a@b.com'] extract cleanly.
+$EmailRegex = "[A-Za-z0-9._%+-]+(?:'[A-Za-z0-9._%+-]+)*@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}"
 $KnownUpnColumns = @(
     'UserPrincipalName', 'UPN', 'AccountUpn', 'AccountUPN', 'InitiatingProcessAccountUpn',
     'User', 'UserId', 'Username', 'Account', 'Mail', 'Email', 'EmailAddress', 'SignInName'
@@ -114,6 +125,24 @@ function Get-Delimiter {
         if ($n -gt $bestCount) { $best = $c; $bestCount = $n }
     }
     return $best
+}
+
+function ConvertTo-UpnCandidates {
+    # A clean UPN is returned as-is. Free text returns every distinct address found in it.
+    # A short value with no address (e.g. a typo) is returned so it shows up as InvalidFormat;
+    # free text without any address is dropped and counted.
+    param([string]$Value)
+
+    $v = $Value.Trim().Trim('"').Trim()
+    if ($v -eq '') { return }
+    if ($v -match $UpnRegex) { return $v }
+
+    $found = @([regex]::Matches($v, $EmailRegex) | ForEach-Object { $_.Value.Trim('.') } |
+        Sort-Object -Unique)
+    if ($found.Count -gt 0) { $script:ExtractedFromText++; return $found }
+
+    if ($v -match '\s' -or $v.Length -gt 256) { $script:SkippedNoAddress++; return }
+    return $v
 }
 
 function Read-UpnList {
@@ -134,7 +163,7 @@ function Read-UpnList {
 
     if ($headerless) {
         Write-Verbose 'No header detected - treating input as a plain list of UPNs.'
-        return $lines | ForEach-Object { $_.Trim().Trim('"') }
+        return $lines | ForEach-Object { ConvertTo-UpnCandidates -Value $_ }
     }
 
     $rows = @(Import-Csv -LiteralPath $Path -Delimiter $Delimiter)
@@ -152,16 +181,17 @@ function Read-UpnList {
             $hit = $columns | Where-Object { $_ -eq $k } | Select-Object -First 1
             if ($hit) { $UpnColumn = $hit; break }
         }
-        # 2. Otherwise the column where most values look like a UPN
+        # 2. Otherwise the column where most values are, or contain, an e-mail address
         if (-not $UpnColumn) {
-            $sample = $rows | Select-Object -First 50
+            $sample = @($rows | Select-Object -First 50)
             $scored = foreach ($c in $columns) {
                 [pscustomobject]@{
                     Column = $c
-                    Hits   = @($sample | Where-Object { "$($_.$c)".Trim() -match $UpnRegex }).Count
+                    Exact  = @($sample | Where-Object { "$($_.$c)".Trim() -match $UpnRegex }).Count
+                    Hits   = @($sample | Where-Object { "$($_.$c)" -match $EmailRegex }).Count
                 }
             }
-            $top = $scored | Sort-Object Hits -Descending | Select-Object -First 1
+            $top = $scored | Sort-Object Exact, Hits -Descending | Select-Object -First 1
             if (-not $top -or $top.Hits -eq 0) {
                 throw "Could not detect a UPN column. Use -UpnColumn. Available columns: $($columns -join ', ')"
             }
@@ -170,7 +200,7 @@ function Read-UpnList {
         Write-Host "Using column '$UpnColumn' as UPN source." -ForegroundColor Cyan
     }
 
-    return $rows | ForEach-Object { "$($_.$UpnColumn)".Trim().Trim('"') }
+    return $rows | ForEach-Object { ConvertTo-UpnCandidates -Value "$($_.$UpnColumn)" }
 }
 
 #endregion
@@ -280,7 +310,25 @@ $checkEntra = $Source -in 'Entra', 'Both'
 if ($checkAD)    { Initialize-AD }
 if ($checkEntra) { Initialize-Entra }
 
+$script:ExtractedFromText = 0
+$script:SkippedNoAddress  = 0
 $rawValues = @(Read-UpnList -Path $Path -UpnColumn $UpnColumn -Delimiter $Delimiter)
+
+if ($script:ExtractedFromText -gt 0) {
+    Write-Host "Extracted addresses from $($script:ExtractedFromText) free-text cells." -ForegroundColor Cyan
+}
+if ($script:SkippedNoAddress -gt 0) {
+    Write-Warning "$($script:SkippedNoAddress) free-text cells contained no e-mail address and were skipped."
+}
+if ($Domain) {
+    $before = $rawValues.Count
+    $rawValues = @($rawValues | Where-Object {
+        $d = ($_ -split '@')[-1]
+        foreach ($dom in $Domain) { if ($d -eq $dom -or $d -like "*.$dom") { return $true } }
+        $false
+    })
+    Write-Host "Domain filter kept $($rawValues.Count) of $before addresses." -ForegroundColor Cyan
+}
 
 # De-duplicate case-insensitively, keep first spelling and count occurrences
 $unique = [ordered]@{}
