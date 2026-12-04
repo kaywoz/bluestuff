@@ -76,20 +76,23 @@ wait_for_rclone  # Wait for rclone to become available
 run_step "Create rclone config directory" mkdir -p /root/.config/rclone/
 rclone_conf_path="$HOME/.config/rclone/rclone.conf"
 
-# Write the rclone configuration to the file
+# Write the rclone configuration to the file.
+# Credentials come from the environment, never from this file:
+#   read -rp 'host: ' RCLONE_SFTP_HOST; read -rp 'user: ' RCLONE_SFTP_USER; read -rsp 'pass: ' RCLONE_SFTP_PASS; export RCLONE_SFTP_HOST RCLONE_SFTP_USER RCLONE_SFTP_PASS
+: "${RCLONE_SFTP_HOST:?set RCLONE_SFTP_HOST}" "${RCLONE_SFTP_USER:?set RCLONE_SFTP_USER}" "${RCLONE_SFTP_PASS:?set RCLONE_SFTP_PASS}"
 cat <<EOF > "$rclone_conf_path"
 [source]
 type = sftp
-host = ftp.example.com
-user = auser
-pass = FBnjPvheUk7ggBOXcRYkuhNhRHiKSg6qrEovpJpS1iPwkBmQmuxkzy9fYDIt5nQ4
+host = ${RCLONE_SFTP_HOST}
+user = ${RCLONE_SFTP_USER}
+pass = $(rclone obscure "$RCLONE_SFTP_PASS")
 shell_type = unix
 EOF
+chmod 600 "$rclone_conf_path"
 
 # Notify user
 echo "rclone configuration file created at $rclone_conf_path"
 
-#run_step "Configure rclone" curl -o /root/.config/rclone/rclone.conf https://raw.githubusercontent.com/kaywoz/bluestuff/refs/heads/main/other/samples/rclone/rclone.conf
 
 # Docker setup
 run_step "Install Docker" curl -sSL https://get.docker.com/ | sh

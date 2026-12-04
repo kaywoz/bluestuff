@@ -1,0 +1,15 @@
+# Exports and results are sensitive (CLAUDE.md §4). Invented sample data goes in samples/.
+*.csv
+*.xlsx
+*.xls
+exports/
+results/
+!**/samples/**/*.csv
+
+# Filled-in configs; commit the *.example version only.
+rclone.conf
+*.local.*
+.env
+
+# Claude Code local settings
+.claude/settings.local.json
