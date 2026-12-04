@@ -1,7 +1,7 @@
 // Ransomware pre-encryption hunt: users with a successful sign-in followed by lateral
 // movement (service install, PsExec/WMI/WinRM), where the same device also shows an
 // ADMIN$/IPC$ file drop, archive staging, or shadow-copy/recovery tampering.
-// Tables: SigninLogs, SecurityEvent, DeviceProcessEvents, DeviceFileEvents
+// Tables: SigninLogs, DeviceEvents, DeviceProcessEvents, DeviceFileEvents
 // Runs in: both (Sentinel with the Defender XDR connector, or the unified portal)
 // Change: Lookback (how far back to search, default 30d)
 // change this
@@ -25,18 +25,18 @@ SigninLogs
 let LateralMovement =
 union isfuzzy=true
 (
-    SecurityEvent
+    DeviceEvents
     | where TimeGenerated > ago(Lookback)
-    | where EventID == 7045
+    | where ActionType == "ServiceInstalled"
     | extend User =
         tolower(
             tostring(
-                split(Account, "\\")[-1]
+                split(InitiatingProcessAccountName, "\\")[-1]
             )
         )
     | project
         TimeGenerated,
-        DeviceName = Computer,
+        DeviceName,
         User,
         Evidence = "Service Installation"
 ),
