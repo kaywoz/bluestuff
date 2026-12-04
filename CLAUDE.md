@@ -21,7 +21,6 @@ operations, incident response and hunting.
 - `shell/` — Linux / forensics pipeline scripts
 - `docs/use-cases/` — short runbooks for how a script is used in practice
 - `other/` — ATT&CK Navigator layers, Attack Flow files, auditd rules, samples
-- `archive/` — not maintained; old red-team payloads waiting to move to kaywoz/redstuff
 
 Red-team payloads and offensive tooling belong in kaywoz/redstuff, never here.
 

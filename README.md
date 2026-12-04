@@ -10,7 +10,6 @@ Generic on purpose: nothing here belongs to a specific environment.
 | `shell/` | Linux / forensics pipeline scripts (dftimewolf) |
 | `docs/use-cases/` | Short runbooks for how a script is used |
 | `other/` | ATT&CK Navigator layers, Attack Flow files, auditd rules, samples |
-| `archive/` | Not maintained. Old red-team payloads waiting to move to [redstuff](https://github.com/kaywoz/redstuff) |
 
 Use cases:
 

@@ -69,3 +69,11 @@ Keep entries short and specific. Never quote the sensitive value itself (CLAUDE.
 - **Root cause:** redaction boxes drawn by hand, a few pixels short.
 - **Fix applied:** boxes widened before the image was published.
 - **Rule going forward:** before using any redacted image, check every box edge for partly visible characters.
+
+### 2026-12-04 — commands (gh secret set without a permission check)
+
+- **Trigger:** command failed for kaywoz
+- **What happened:** the handed-over `gh secret set CLAUDE_SYNC_TOKEN -R kaywoz/.github` failed with `HTTP 403: Resource not accessible by personal access token` on `actions/secrets/public-key`.
+- **Root cause:** the command wasn't checked against the token kaywoz's `gh` uses (a fine-grained PAT without Secrets access on that repo). Same lesson as kaywoz/home0ps `CLAUDE.md` §5 (probe a `gh` command before handing it over).
+- **Fix applied:** gave the web click path instead, plus the exact permission a token needs for the CLI route.
+- **Rule going forward:** a `gh` command handed to kaywoz names the token permission it needs, and offers the web click path when the session can't probe kaywoz's own token.
