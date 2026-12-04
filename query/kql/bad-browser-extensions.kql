@@ -2,7 +2,7 @@
 // add-on ID is in Malicious_files; counts by browser/status and by extension.
 // Tables: DeviceFileEvents
 // Runs in: Defender XDR advanced hunting
-// Change: Malicious_files (folder names or add-on IDs); Devices (unused: its filter is commented out)
+// Change: Malicious_files (folder names or add-on IDs); Devices (hostnames, "*" for all)
 // --- PARAMETERS ---
 // change this
 let Devices = dynamic([
@@ -52,7 +52,7 @@ DeviceFileEvents
 let All_Extensions =
 union Extensions_Firefox, Extensions_Chrome, Extensions_Edge
 | extend Status = iff(ExtensionName has_any (Malicious_files), "Detected", "Not Detected")
-//| where DeviceName has_any (Devices)
+| where set_has_element(Devices, "*") or DeviceName has_any (Devices)
 ;
 let Detection_Summary = All_Extensions
 | summarize count() by Label, Status;

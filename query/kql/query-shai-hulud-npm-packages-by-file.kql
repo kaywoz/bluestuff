@@ -205,7 +205,7 @@ let data = nodefiles
 | join kind=inner nodeprocess on DeviceName 
 ;
 data
-| extend Module = extract(@"modules\\([^\\]+)", 1, FolderPath)
+| extend Module = replace_string(extract(@"node_modules[\\/]((?:@[^\\/]+[\\/])?[^\\/]+)", 1, FolderPath), @"\", "/")
 | extend cFolderPath = coalesce(FolderPath, FolderPath1)
-| where Module has_any (packages)
+| where Module in~ (packages)
 | summarize count(Module) by DeviceName, Module, FolderPath
