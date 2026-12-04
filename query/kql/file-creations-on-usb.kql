@@ -1,3 +1,8 @@
+// .docx/.pptx files created on a USB drive: USB mount events joined to file creations on
+// the same device and drive letter.
+// Tables: DeviceEvents, DeviceFileEvents
+// Runs in: Defender XDR advanced hunting
+// Change: lookback (default 1d, set twice); file extensions
 //sample kql
 DeviceEvents
 | where Timestamp > ago(1d)
@@ -7,6 +12,7 @@ DeviceEvents
 DeviceFileEvents
 | where Timestamp > ago(1d)
 | where ActionType == "FileCreated"
+// change this
 | where FileName endswith ".docx" or FileName endswith ".pptx"
 | parse FolderPath with DriveLetter '\\' *
 | extend DriveLetter = tostring(DriveLetter)

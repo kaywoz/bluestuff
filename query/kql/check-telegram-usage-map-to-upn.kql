@@ -1,4 +1,8 @@
-// checks usage of telegram by network and dll loads, maps to users with valid emails, ready to be notified of the coming cataclysmic change.
+// Devices that connected to api.telegram or loaded Telegram.Bot.dll, mapped to the UPN of
+// logged-on users with an admin-account prefix (adm-/ha-, stripped to match IdentityInfo).
+// Tables: DeviceNetworkEvents, DeviceImageLoadEvents, DeviceInfo, IdentityInfo
+// Runs in: Defender XDR advanced hunting
+// Change: admin-account prefix regex (adm-|ha-)
 
 let TelegramDevices = //checks devices connecting to telegram services.
 DeviceNetworkEvents
@@ -25,6 +29,7 @@ DeviceInfo
 | join kind=inner ToCombine on DeviceName
 | extend Indicator = coalesce(NetworkConnection, TelegramDLL)
 | extend UserName = tolower(UserName)
+// change this
 | extend UserName = extract(@"(?:adm-|ha-)(.*)", 1, UserName)
 //| extend UPN = iff(UserName contains "adm-"or UserName contains "ha-",UserName,"na")
 | project DeviceName, UserName

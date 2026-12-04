@@ -1,8 +1,14 @@
-// verify if malicious browser extensions by their path/name are on disk and get status, Status maps to Malicious_files-array.
+// Chrome/Edge extension folders on disk for the listed devices; Status is the folder name
+// when it is in Malicious_files, otherwise "Not Detected".
+// Tables: DeviceFileEvents
+// Runs in: Defender XDR advanced hunting
+// Change: Devices (hostnames); Malicious_files (extension folder names)
+// change this
 let Devices = dynamic ([ // device hostname
 "hostname",
 "hostname"
 ]);
+// change this
 let Malicious_files = dynamic ([ //extension foldername
 //chrome
 "aaaaaaaaaaaabbbbbbbbbbccccccccc",

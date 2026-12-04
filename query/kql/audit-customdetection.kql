@@ -1,4 +1,10 @@
+// Audit of Defender XDR custom detection rules: the latest create/edit/status/delete event
+// per rule, with its query, alert settings and MITRE techniques.
+// Tables: CloudAppEvents
+// Runs in: both (Defender XDR keeps 30 days; the 180d window needs Sentinel)
+// Change: lookback (default 180d)
 CloudAppEvents
+// change this
 | where Timestamp > ago(180d)  // How far back to check
 | where parse_json(RawEventData).Workload == 'Microsoft365Defender'
 // Track rule creation/mods/deletion

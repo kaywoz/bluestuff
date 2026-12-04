@@ -1,8 +1,15 @@
+// Firefox, Chrome and Edge extensions seen in file events, flagged when the folder name or
+// add-on ID is in Malicious_files; counts by browser/status and by extension.
+// Tables: DeviceFileEvents
+// Runs in: Defender XDR advanced hunting
+// Change: Malicious_files (folder names or add-on IDs); Devices (unused: its filter is commented out)
 // --- PARAMETERS ---
+// change this
 let Devices = dynamic([
   // device hostname filters, leave "*" to include all
   "*"
 ]);
+// change this
 let Malicious_files = dynamic([
   // extension foldernames or addon IDs you consider malicious
   // e.g., "cjpalhdlnbpafiamejdnhcphjbkeiagm", "{addon-id}.xpi", "some-bad-addon"

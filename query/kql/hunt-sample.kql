@@ -1,5 +1,10 @@
+// Multi-type IoC sweep: matches pasted IPs, domains, SHA256 hashes, command lines and
+// file/folder names against network, file and process events; hits get a 1-3 score.
+// Tables: DeviceNetworkEvents, DeviceFileEvents, DeviceProcessEvents
+// Runs in: Defender XDR advanced hunting
+// Change: hunt name and SOAR link; TimeFrame (default 1d); the five IoC lists;
+//   optional exclusions at the end
 // ======================================================================
-// Threat Hunt Template – Multi‑Type IoC Sweep
 // Generic, unattributed — use for rapid TI ingestion & threat hunts
 // ======================================================================
 //
@@ -7,7 +12,6 @@
 // 1. Paste new IoCs (domains, IPs, hashes, commands, file paths)
 //    into the dynamic arrays below.
 // 2. Adjust TimeFrame (default: 24 hours)
-// 3. Run in MDE's Advanced Hunting.
 //
 // NOTES:
 // - "Value" is a confidence score (1–3)
@@ -15,26 +19,34 @@
 // - Extend and union sections allow easy expansion with new IoC types
 // ======================================================================
 
-//threat hunt - "name of threat hunt" - codename ->>>>>>>>>>>>>>>>>>- CHANGE THIS
+// change this
+//threat hunt - "name of threat hunt" - codename
 
-//SOAR-ticket link ->>>>>>>>>>>>>>>>>>- CHANGE THIS
+// change this
+//SOAR-ticket link
 
 // ---------- Time window for hunting ----------
-let TimeFrame = ago(1d);  // Change as needed (e.g., ago(7d))
+// change this: as needed (e.g., ago(7d))
+let TimeFrame = ago(1d);
 // ---------- IoC lists: fill these with real data ----------
+// change this
 let malicious_domains = dynamic ([
 // "example.bad" - PASTE IOC DATA HERE
 ]);
+// change this
 let malicious_ips = dynamic ([
 // "1.2.3.4" - PASTE IOC DATA HERE
 ]);
+// change this
 let malicious_files = dynamic ([  
 // SHA256 - PASTE IOC DATA HERE
 // "5B5C99020325D9CC02053AC31C74E0DABF1C5339F8D0465E96B0AFD91ADE3C3F" - PASTE IOC DATA HERE
 ]);
+// change this
 let malicious_cmds = dynamic ([
 // "/tmp/.x11-unix/payload" - PASTE IOC DATA HERE
 ]);
+// change this
 let suspicious_filesystem_artifacts = dynamic ([
 // "mimikatz.exe" - PASTE IOC DATA HERE
 ]);
@@ -118,4 +130,5 @@ union checkIOC1, checkIOC2, checkIOC3, checkIOC4, checkIOC5, checkIOC6
 // EXCLUSIONS (optional)
 // Uncomment or add your SOC systems or testing hosts below.
 // ======================================================================
+// change this
 // | where DeviceName !contains "your-test-host

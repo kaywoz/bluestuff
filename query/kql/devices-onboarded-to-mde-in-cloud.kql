@@ -1,6 +1,12 @@
+// Onboarded MDE devices whose name contains a given string, with public IP, OS, device
+// group and device type.
+// Tables: DeviceInfo
+// Runs in: Defender XDR advanced hunting
+// Change: '$placeholder' (device-name filter)
 // sample kql
 DeviceInfo
 | where OnboardingStatus contains 'onboarded'
+// change this
 | where DeviceName contains '$placeholder'
 | project DeviceName, PublicIP, OSPlatform, MachineGroup, DeviceType
 | summarize arg_max(DeviceName, *) by DeviceName, PublicIP

@@ -1,8 +1,14 @@
-// map UPN to accountname to a devicelogin - > to use Security Alerts table, currently not scoped.
+// For the listed UPNs: devices with an interactive logon by the account, and Defender
+// detection events on those devices ("No Detection" when none).
+// Tables: IdentityInfo, DeviceLogonEvents, DeviceEvents
+// Runs in: Defender XDR advanced hunting
+// Change: AccountUpn list
+// To do (original comment): use the Security Alerts table; currently not scoped.
 //rev2
 let UPNtoAccountName=
 IdentityInfo
-| where AccountUpn in~ ("user@contoso.com", "user2@contoso.com") // change this multi-placeholder.
+// change this: multi-placeholder.
+| where AccountUpn in~ ("user@contoso.com", "user2@contoso.com")
 //| extend SearchForAccount = AccountName
 | distinct AccountName
 | extend AccountName = tolower(AccountName)
