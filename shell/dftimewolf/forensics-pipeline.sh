@@ -24,7 +24,8 @@ pip --version
 
 curl https://rclone.org/install.sh | sudo bash
 mkdir /root/.config/rclone/
-curl https://raw.githubusercontent.com/kaywoz/bluestuff/refs/heads/main/other/samples/rclone/rclone.conf > /root/.config/rclone/rclone.conf
+# Fill in shell/dftimewolf/rclone.conf.example (pass: output of `rclone obscure`), then:
+# install -m 600 rclone.conf /root/.config/rclone/rclone.conf
 
 #________________________
 ## docker

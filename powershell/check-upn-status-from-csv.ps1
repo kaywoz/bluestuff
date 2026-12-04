@@ -129,7 +129,7 @@ $ErrorActionPreference = 'Stop'
 
 $UpnRegex = '^[^@\s]+@[^@\s]+\.[^@\s]+$'
 # Used to pull addresses out of free text (alert bodies, log lines, ...). Apostrophes are
-# only allowed inside the local part so quoted lists like ['a@b.com'] extract cleanly.
+# only allowed inside the local part so quoted lists like ['a@contoso.com'] extract cleanly.
 $EmailRegex = "[A-Za-z0-9._%+-]+(?:'[A-Za-z0-9._%+-]+)*@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}"
 $KnownUpnColumns = @(
     'UserPrincipalName', 'UPN', 'AccountUpn', 'AccountUPN', 'InitiatingProcessAccountUpn',
