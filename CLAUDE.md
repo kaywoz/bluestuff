@@ -16,11 +16,14 @@ planning work in an area without opening its files, read the matching rule file.
 **Public** blue-team toolbox for kaywoz: scripts and queries used in security
 operations, incident response and hunting.
 
-- `powershell/` — scripts (AD / Entra, MDE, Sentinel, IR helpers, test payloads)
+- `powershell/` — scripts (AD / Entra, MDE, Sentinel, IR helpers)
 - `query/kql/`, `query/spl/` — hunting and reporting queries
 - `shell/` — Linux / forensics pipeline scripts
 - `docs/use-cases/` — short runbooks for how a script is used in practice
 - `other/` — ATT&CK Navigator layers, Attack Flow files, auditd rules, samples
+- `archive/` — not maintained; old red-team payloads waiting to move to kaywoz/redstuff
+
+Red-team payloads and offensive tooling belong in kaywoz/redstuff, never here.
 
 Everything here is written for *any* environment. Nothing in it may identify
 where it is used (§4).

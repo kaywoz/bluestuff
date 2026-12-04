@@ -5,11 +5,12 @@ Generic on purpose: nothing here belongs to a specific environment.
 
 | Folder | What's in it |
 |---|---|
-| `powershell/` | AD / Entra, MDE, Sentinel and IR scripts, plus test payloads for detection testing |
+| `powershell/` | AD / Entra, MDE, Sentinel and IR scripts |
 | `query/kql/`, `query/spl/` | Hunting and reporting queries |
 | `shell/` | Linux / forensics pipeline scripts (dftimewolf) |
 | `docs/use-cases/` | Short runbooks for how a script is used |
 | `other/` | ATT&CK Navigator layers, Attack Flow files, auditd rules, samples |
+| `archive/` | Not maintained. Old red-team payloads waiting to move to [redstuff](https://github.com/kaywoz/redstuff) |
 
 Use cases:
 
