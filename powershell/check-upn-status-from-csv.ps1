@@ -110,7 +110,7 @@ function Get-Delimiter {
     $best = ','
     $bestCount = 0
     foreach ($c in $candidates) {
-        $n = ($FirstLine.ToCharArray() | Where-Object { $_ -eq [char]$c }).Count
+        $n = @($FirstLine.ToCharArray() | Where-Object { $_ -eq [char]$c }).Count
         if ($n -gt $bestCount) { $best = $c; $bestCount = $n }
     }
     return $best
@@ -229,7 +229,7 @@ function Initialize-Entra {
     if ($IncludeSignInActivity) { $scopes += 'AuditLog.Read.All' }
 
     $ctx = Get-MgContext
-    $missing = if ($ctx) { @($scopes | Where-Object { $_ -notin $ctx.Scopes }) } else { $scopes }
+    $missing = @(if ($ctx) { $scopes | Where-Object { $_ -notin $ctx.Scopes } } else { $scopes })
     if (-not $ctx -or $missing.Count -gt 0 -or ($TenantId -and $ctx.TenantId -ne $TenantId)) {
         $connect = @{ Scopes = $scopes; NoWelcome = $true }
         if ($TenantId) { $connect.TenantId = $TenantId }
