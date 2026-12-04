@@ -1,6 +1,6 @@
 # Use case: SOCRadar leaked-credential alerts → which accounts still need action?
 
-Script: [`check-upn-status-from-csv.ps1`](./check-upn-status-from-csv.ps1)
+Script: [`powershell/check-upn-status-from-csv.ps1`](../../powershell/check-upn-status-from-csv.ps1)
 
 ## Background
 

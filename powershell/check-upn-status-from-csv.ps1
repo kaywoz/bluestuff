@@ -89,10 +89,10 @@
       3. Status Enabled / *Only-Enabled / Mixed -> hand over for reset + revoke sessions.
          Disabled / NotFound -> close the alarm or mark as former employee in SOCRadar.
       4. Delete the raw export when the case is closed.
-    Full walkthrough: check-upn-status-from-csv.usecase-socradar.md (same folder).
+    Full walkthrough: docs/use-cases/socradar-leaked-credential-triage.md
 
 .LINK
-    https://github.com/kaywoz/bluestuff/blob/main/powershell/check-upn-status-from-csv.usecase-socradar.md
+    https://github.com/kaywoz/bluestuff/blob/main/docs/use-cases/socradar-leaked-credential-triage.md
 #>
 [CmdletBinding()]
 param(
